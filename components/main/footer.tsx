@@ -13,16 +13,20 @@ export const Footer = () => {
               className="min-w-[200px] h-auto flex flex-col items-center justify-start"
             >
               <h3 className="font-bold text-[16px] text-[var(--text-main)]">{column.title}</h3>
-              {column.data.map(({ icon: Icon, name, link }) => (
-                <Link
-                  key={`${column.title}-${name}`}
-                  href={link}
-                  className="flex flex-row items-center my-[15px] hover:text-[var(--accent-warm)] transition"
-                >
-                  {Icon && <Icon />}
-                  <span className="text-[15px] ml-[6px]">{name}</span>
-                </Link>
-              ))}
+              {column.data.map((item) => {
+                const Icon = "icon" in item ? item.icon : null;
+
+                return (
+                  <Link
+                    key={`${column.title}-${item.name}`}
+                    href={item.link}
+                    className="flex flex-row items-center my-[15px] hover:text-[var(--accent-warm)] transition"
+                  >
+                    {Icon && <Icon />}
+                    <span className="text-[15px] ml-[6px]">{item.name}</span>
+                  </Link>
+                );
+              })}
             </div>
           ))}
         </div>
