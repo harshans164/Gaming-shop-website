@@ -9,12 +9,12 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001427] backdrop-blur-md z-50 px-10">
+    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[rgba(2,10,18,0.45)] bg-[rgba(5,16,24,0.44)] backdrop-blur-md z-50 px-10 border-b border-[rgba(125,226,209,0.08)]">
       {/* Navbar Container */}
       <div className="w-full h-full flex items-center justify-between m-auto px-[10px]">
         {/* Logo + Name */}
         <Link
-          href="#about-me"
+          href="#top"
           className="flex items-center"
         >
           <Image
@@ -25,30 +25,29 @@ export const Navbar = () => {
             draggable={false}
             className="cursor-pointer"
           />
-          <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">John Doe</div>
+          <div className="hidden md:flex font-bold ml-[10px] text-[var(--text-main)] tracking-[0.18em] uppercase">
+            Orbital Arcade
+          </div>
         </Link>
 
         {/* Web Navbar */}
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="flex items-center justify-between w-full h-auto border-[rgba(112,66,248,0.38)] bg-[rgba(3,0,20,0.37)] mr-[15px] px-[20px] py-[10px] rounded-full text-gray-200">
+          <div className="flex items-center justify-between w-full h-auto border border-[var(--border-soft)] bg-[rgba(9,23,33,0.58)] mr-[15px] px-[20px] py-[10px] rounded-full text-[var(--text-muted)] shadow-[0_10px_30px_rgba(1,8,14,0.2)]">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.title}
                 href={link.link}
-                className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
+                className="cursor-pointer hover:text-[var(--accent-warm)] transition"
               >
                 {link.title}
               </Link>
             ))}
 
-            {/* Source Code */}
             <Link
-              href={LINKS.sourceCode}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
+              href={LINKS.primaryCta}
+              className="cursor-pointer hover:text-[var(--accent-warm)] transition"
             >
-              Source Code
+              Shop Now
             </Link>
           </div>
         </div>
@@ -69,7 +68,7 @@ export const Navbar = () => {
 
         {/* Hamburger Menu */}
         <button
-          className="md:hidden text-white focus:outline-none text-4xl"
+          className="md:hidden text-[var(--text-main)] focus:outline-none text-4xl"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           ☰
@@ -78,27 +77,25 @@ export const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="absolute top-[65px] left-0 w-full bg-[#030014] p-5 flex flex-col items-center text-gray-300 md:hidden">
+        <div className="absolute top-[65px] left-0 w-full bg-[rgba(6,16,24,0.97)] border-b border-[var(--border-soft)] p-5 flex flex-col items-center text-[var(--text-muted)] md:hidden">
           {/* Links */}
           <div className="flex flex-col items-center gap-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.title}
                 href={link.link}
-                className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
+                className="cursor-pointer hover:text-[var(--accent-warm)] transition text-center"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.title}
               </Link>
             ))}
             <Link
-              href={LINKS.sourceCode}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
+              href={LINKS.primaryCta}
+              className="cursor-pointer hover:text-[var(--accent-warm)] transition text-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Source Code
+              Shop Now
             </Link>
           </div>
 

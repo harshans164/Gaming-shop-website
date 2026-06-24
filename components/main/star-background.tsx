@@ -7,13 +7,16 @@ import {
 } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as random from "maath/random";
-import { useState, useRef, Suspense } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import type { Points as PointsType } from "three";
+
+const STAR_COUNT = 900;
 
 export const StarBackground = (props: PointsInstancesProps) => {
   const ref = useRef<PointsType | null>(null);
-  const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 }),
+  const sphere = useMemo(
+    () => random.inSphere(new Float32Array(STAR_COUNT * 3), { radius: 1.2 }),
+    [],
   );
 
   useFrame((_state, delta) => {
@@ -28,14 +31,14 @@ export const StarBackground = (props: PointsInstancesProps) => {
       <Points
         ref={ref}
         stride={3}
-        positions={new Float32Array(sphere)}
-        frustumCulled
+        positions={sphere}
+        frustumCulled={false}
         {...props}
       >
         <PointMaterial
           transparent
           color="#fff"
-          size={0.002}
+          size={0.0018}
           sizeAttenuation
           depthWrite={false}
         />
@@ -45,8 +48,12 @@ export const StarBackground = (props: PointsInstancesProps) => {
 };
 
 export const StarsCanvas = () => (
-  <div className="w-full h-auto fixed inset-0 -z-10">
-    <Canvas camera={{ position: [0, 0, 1] }}>
+  <div className="pointer-events-none w-full h-auto fixed inset-0 -z-10">
+    <Canvas
+      dpr={[1, 1.2]}
+      gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+      camera={{ position: [0, 0, 1] }}
+    >
       <Suspense fallback={null}>
         <StarBackground />
       </Suspense>

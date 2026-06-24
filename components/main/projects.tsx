@@ -1,23 +1,29 @@
 import { ProjectCard } from "@/components/sub/project-card";
-import { PROJECTS } from "@/constants";
+import { FEATURED_PRODUCTS } from "@/constants";
 
 export const Projects = () => {
   return (
     <section
-      id="projects"
-      className="flex flex-col items-center justify-center py-20"
+      id="drops"
+      className="flex flex-col items-center justify-center py-20 px-6"
     >
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20">
-        My Projects
+      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-8 text-center">
+        Featured Cosmic Drops
       </h1>
-      <div className="h-full w-full flex flex-col md:flex-row gap-10 px-10">
-        {PROJECTS.map((project) => (
+      <p className="max-w-3xl text-center text-gray-300 mb-14">
+        A storefront spotlight for the accessories that anchor the Orbital
+        Arcade brand: responsive, cinematic, and made to look premium inside
+        the same 3D universe as the rest of the site.
+      </p>
+      <div className="h-full w-full max-w-6xl flex flex-col md:flex-row gap-10">
+        {FEATURED_PRODUCTS.map((project) => (
           <ProjectCard
             key={project.title}
             src={project.image}
             title={project.title}
             description={project.description}
-            link={project.link}
+            price={project.price}
+            tag={project.tag}
           />
         ))}
       </div>
