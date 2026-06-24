@@ -14,10 +14,13 @@ const STAR_COUNT = 900;
 
 export const StarBackground = (props: PointsInstancesProps) => {
   const ref = useRef<PointsType | null>(null);
-  const sphere = useMemo(
-    () => random.inSphere(new Float32Array(STAR_COUNT * 3), { radius: 1.2 }),
-    [],
-  );
+  const sphere = useMemo(() => {
+    const points = random.inSphere(new Float32Array(STAR_COUNT * 3), {
+      radius: 1.2,
+    });
+
+    return points instanceof Float32Array ? points : new Float32Array(points);
+  }, []);
 
   useFrame((_state, delta) => {
     if (ref.current) {
